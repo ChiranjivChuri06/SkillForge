@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html>
+<head><title>Register</title></head>
+<link rel="stylesheet" href="style.css">
+<body>
+  <div class="container">
+    <div class="form-box">
+      <h2>Register</h2>
+      <form action="register.php" method="POST">
+        <label>Fullname</label>
+        <input type="text" name="fullname" placeholder="Full Name" required>
+
+        <label>Email</label>
+        <input type="email" name="email" placeholder="Enter your email address" required>
+
+        <label>Username</label>
+        <input type="text" name="username" placeholder="Enter your Username" required>
+
+        <label>Password</label>
+        <input type="password" id="registerPassword" name="password" placeholder="Enter Password" required>
+
+<label>
+  <input type="checkbox" id="toggleRegisterPassword"> Show Password
+</label>
+
+
+
+        <button type="submit">Register</button>
+        <a href="signin.html">
+    <button type="button">Login</button>
+</a>
+
+        <div class="google-signin">
+  <button id="google-btn">
+    <img src="icons8-google-logo-48.png" alt="Google" />
+    Sign in with Google
+  </button>
+</div>
+
+      </form>
+    </div>
+    <div class="image-box">
+      <img src="undraw_accept-task_vzpn.svg" alt="Illustration">
+      <h2>SkillForge</h2>
+      <p>Your Future, One Skill at a Time.</p>
+    </div>
+  </div>
+
+  <script type="module" src="script.js"></script>
+<script>
+  const togglePassword = document.getElementById("toggleRegisterPassword");
+  const passwordInput = document.getElementById("registerPassword");
+
+  togglePassword.addEventListener("change", function () {
+    passwordInput.type = this.checked ? "text" : "password";
+  });
+</script>
+
+</body>
+
+</html>

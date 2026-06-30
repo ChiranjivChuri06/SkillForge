@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Skill Forge | AI Roadmap</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="ai-roadmap.css" />
+</head>
+<body>
+
+<div class="app">
+
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <h2 class="brand" onclick="location.href='welcome.html'">
+      Skill<span>Forge</span>
+    </h2>
+    <ul>
+      <li onclick="location.href='welcome.html'">Dashboard</li>
+      <li class="active">AI Roadmap</li>
+      <li onclick="location.href='skills.php'">Skills</li>
+      <li onclick="location.href='courses.php'">Courses</li>
+      <li onclick="location.href='profile.php'">Profile</li>
+    </ul>
+  </aside>
+
+  <!-- Main -->
+  <main class="main">
+
+    <h1 class="title">AI Roadmap Generator</h1>
+    <p class="subtitle">Enter your goal and get a personalized learning roadmap.</p>
+
+    <!-- Input Card -->
+    <div class="input-card">
+
+  <input id="courseInput" placeholder="Which course? (ex: Web Development)" />
+
+  <select id="knowledgeLevel">
+    <option value="beginner">Beginner</option>
+    <option value="some">Some Knowledge</option>
+    <option value="advanced">Advanced</option>
+  </select>
+
+  <select id="timeInput">
+    <option value="30">30 min/day</option>
+    <option value="60">1 hour/day</option>
+    <option value="120">2 hours/day</option>
+  </select>
+
+  <select id="speedInput">
+    <option value="slow">Slow</option>
+    <option value="medium">Medium</option>
+    <option value="fast">Fast</option>
+  </select>
+
+  <button onclick="generateRoadmap()">Generate Roadmap</button>
+
+</div>
+
+
+    <!-- Output -->
+<div class="roadmap-card">
+  <div id="roadmapBox" class="timeline"></div>
+</div>
+
+
+
+  </main>
+
+</div>
+
+<script src="ai-roadmap.js"></script>
+</body>
+</html>

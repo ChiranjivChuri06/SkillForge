@@ -1,0 +1,256 @@
+/* =========================
+   Reset and Base Styles
+========================= */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Segoe UI", sans-serif;
+}
+
+body {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  background: linear-gradient(135deg, #003bff, #ffffff);
+}
+
+/* =========================
+   Main Container
+========================= */
+.container {
+  display: flex;
+  width: 900px;
+  max-width: 95%;
+  background: #ffffff;
+  border-radius: 14px;
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
+  overflow: hidden;
+}
+
+/* =========================
+   Left Section - Form
+========================= */
+.form-box {
+  flex: 1;
+  padding: 45px;
+}
+
+.form-box h2 {
+  margin-bottom: 25px;
+  font-size: 26px;
+  font-weight: 600;
+  color: #000;
+}
+
+/* Input Fields */
+input[type="text"],
+input[type="email"],
+input[type="password"] {
+  width: 100%;
+  padding: 14px 10px;
+  margin: 12px 0;
+  border: none;
+  border-bottom: 2px solid #ccc;
+  outline: none;
+  font-size: 16px;
+  background: transparent;
+  transition: border-color 0.3s;
+}
+
+input:focus {
+  border-bottom: 2px solid #003bff;
+}
+
+/* =========================
+   Buttons
+========================= */
+button {
+  width: 100%;
+  padding: 13px;
+  margin-top: 18px;
+  border: none;
+  border-radius: 30px;
+  font-size: 16px;
+  background: #003bff;
+  color: #fff;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+button:hover {
+  background: #001ea8;
+  transform: translateY(-2px);
+}
+
+/* Show Password Link */
+.show-link {
+  font-size: 14px;
+  color: #003bff;
+  cursor: pointer;
+  float: right;
+  margin-top: -26px;
+  margin-bottom: 12px;
+}
+
+/* =========================
+   Right Section - Branding
+========================= */
+.image-box {
+  flex: 1;
+  background: #0a0450;
+  color: #ffffff;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 45px;
+  text-align: center;
+}
+
+.image-box img {
+  max-width: 280px;
+  margin-bottom: 25px;
+}
+
+.image-box h2 {
+  font-size: 26px;
+  font-weight: bold;
+}
+
+.image-box p {
+  font-size: 15px;
+  opacity: 0.9;
+  margin-top: 12px;
+  line-height: 1.5;
+}
+
+/* =========================
+   Google Sign-in
+========================= */
+.google-signin {
+  margin-top: 25px;
+  text-align: center;
+}
+
+#google-btn {
+  background: #ffffff;
+  color: #555;
+  padding: 12px 20px;
+  border: 1px solid #ddd;
+  border-radius: 30px;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  justify-content: center;
+  width: 100%;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.12);
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+#google-btn img {
+  width: 20px;
+  height: 20px;
+}
+
+#google-btn:hover {
+  background: #f1f1f1;
+  transform: translateY(-1px);
+}
+
+/* =========================
+   Responsive Design
+========================= */
+@media (max-width: 768px) {
+  .container {
+    flex-direction: column;
+  }
+
+  .image-box {
+    padding: 30px;
+  }
+
+  .image-box img {
+    max-width: 220px;
+  }
+}
+/* ======================
+   ERROR POPUP
+====================== */
+
+/* ============================
+   ERROR POPUP MODAL FIX
+============================ */
+
+.error-popup {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: rgba(0, 0, 0, 0.6);
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  opacity: 0;
+  pointer-events: none;
+  transition: 0.3s ease;
+
+  z-index: 9999;
+}
+
+.error-popup.show {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.error-box {
+  background: #0f172a;
+  padding: 30px 40px;
+  width: 320px;
+  border-radius: 14px;
+  text-align: center;
+
+  box-shadow: 0 0 25px rgba(59, 130, 246, 0.5);
+  animation: popupScale 0.3s ease;
+}
+
+.error-box h3 {
+  color: #ef4444;
+  margin-bottom: 10px;
+}
+
+.error-box p {
+  color: #e5e7eb;
+  margin-bottom: 20px;
+}
+
+.error-box button {
+  background: #2563eb;
+  border: none;
+  color: white;
+  padding: 10px 25px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.error-box button:hover {
+  background: #1d4ed8;
+}
+
+@keyframes popupScale {
+  from {
+    transform: scale(0.8);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}

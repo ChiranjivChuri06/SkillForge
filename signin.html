@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Sign In - SkillForge</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container">
+    <div class="form-box">
+      <h2>Login</h2>
+      <form action="signin.php" method="POST">
+        <label>username</label>
+        <input type="text" name="username" placeholder="Enter your username" required>
+
+        <label>Password</label>
+        <input type="password" id="password" name="password" placeholder="Enter Password" required>
+
+
+
+
+        <div style="display: flex; justify-content: space-between; align-items: center; margin: 10px 0;">
+          <a href="#" style="color: #3b82f6; text-decoration: none;">Forgot Password?</a>
+          <label>
+  <input type="checkbox" id="togglePassword"> Show Password
+</label>
+        </div>
+
+       <button type="submit">Login</button>
+        <button type="button" onclick="window.location.href='register.html'">Register</button>
+      </form>
+      <div class="google-signin">
+  <button id="google-btn">
+    <img src="icons8-google-logo-48.png" alt="Google" />
+    Sign in with Google
+  </button>
+</div>
+    </div>
+
+    <div class="image-box">
+      <img src="undraw_accept-task_vzpn.svg" alt="Illustration">
+      <h2>SkillForge</h2>
+      <p>Your Future, One Skill at a Time.</p>
+    </div>
+  </div>
+
+  <script type="module" src="script.js"></script>
+
+
+
+
+<script>
+  const togglePassword = document.getElementById("togglePassword");
+  const passwordInput = document.getElementById("password");
+
+  togglePassword.addEventListener("change", function () {
+    passwordInput.type = this.checked ? "text" : "password";
+  });
+</script>
+
+
+<script>
+  const params = new URLSearchParams(window.location.search);
+  const popup = document.getElementById("errorPopup");
+
+  // Only show if error=1 exactly
+  if (params.get("error") === "1") {
+    popup.classList.add("show");
+  }
+
+  function closeError() {
+    popup.classList.remove("show");
+
+    // Remove error param
+    window.history.replaceState({}, document.title, window.location.pathname);
+  }
+</script>
+<script>
+fetch("check_error.php")
+  .then(res => res.text())
+  .then(data => {
+    if (data === "1") {
+      document.getElementById("errorPopup").classList.add("show");
+    }
+  });
+
+function closeError() {
+  document.getElementById("errorPopup").classList.remove("show");
+}
+</script>
+<div id="errorPopup" class="error-popup">
+  <div class="error-box">
+    <h3>Login Failed</h3>
+    <p>Invalid username or password</p>
+    <button onclick="closeError()">OK</button>
+  </div>
+</div>
+
+
+
+</body>
+</html>

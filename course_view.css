@@ -1,0 +1,140 @@
+/* ===============================
+   COURSE VIEW – CLEAN UI
+================================ */
+
+body{
+  background:#f4f6fb;
+  font-family: "Segoe UI", sans-serif;
+  margin:0;
+}
+
+/* PAGE WRAPPER */
+.course-page{
+  max-width:900px;
+  margin:60px auto;
+  padding:0 20px;
+}
+
+/* TITLE */
+.course-title{
+  font-size:34px;
+  margin-bottom:30px;
+  text-transform:capitalize;
+}
+
+/* LESSON CARD */
+.lesson-card{
+  background:#ffffff;
+  padding:18px 22px;
+  border-radius:14px;
+  box-shadow:0 8px 25px rgba(0,0,0,0.06);
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-bottom:16px;
+  transition:.2s ease;
+}
+
+.lesson-card:hover{
+  transform:translateY(-2px);
+}
+
+/* TITLE */
+.lesson-title{
+  font-size:15px;
+  font-weight:500;
+  color:#222;
+  max-width:70%;
+}
+
+/* BUTTONS */
+.done-btn{
+  background:#6a5cff;
+  color:#fff;
+  padding:8px 16px;
+  border-radius:10px;
+  text-decoration:none;
+  font-size:14px;
+}
+
+.undo-btn{
+  background:#ff4d4d;
+  color:#fff;
+  padding:8px 16px;
+  border-radius:10px;
+  text-decoration:none;
+  font-size:14px;
+}
+
+.done-btn:hover,
+.undo-btn:hover{
+  opacity:0.9;
+}
+
+/* COMPLETED LESSON */
+.completed-text{
+  color:#1ecb7b;
+  font-size:14px;
+  font-weight:600;
+}
+
+/* COMPLETE COURSE BUTTON */
+.complete-course-wrap{
+  text-align:center;
+  margin-top:35px;
+}
+
+.complete-course-btn{
+  background:#1ecb7b;
+  color:#fff;
+  border:none;
+  padding:14px 30px;
+  border-radius:14px;
+  font-size:16px;
+  cursor:pointer;
+  box-shadow:0 8px 20px rgba(30,203,123,0.3);
+}
+
+.complete-course-btn:hover{
+  opacity:0.9;
+}
+
+/* RESPONSIVE */
+@media(max-width:700px){
+
+  .lesson-card{
+    flex-direction:column;
+    align-items:flex-start;
+    gap:12px;
+  }
+
+  .lesson-title{
+    max-width:100%;
+  }
+}
+.course-page {
+    position: relative;   /* IMPORTANT */
+}
+
+.top-home {
+    position: absolute;
+    top: 20px;
+    right: 30px;
+}
+
+.home-btn {
+    background: linear-gradient(135deg, #7b5cff, #5a3dff);
+    color: #fff;
+    padding: 10px 22px;
+    border-radius: 30px;
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 14px;
+    box-shadow: 0 8px 20px rgba(123, 92, 255, 0.35);
+    transition: all 0.3s ease;
+}
+
+.home-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 25px rgba(123, 92, 255, 0.5);
+}

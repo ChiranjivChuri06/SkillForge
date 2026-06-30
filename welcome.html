@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Skill Forge | Dashboard</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+<div class="dashboard">
+
+  <!-- Sidebar -->
+  <aside class="sidebar">
+  <a href="welcome.html" class="logo-link">
+  <h2 class="logo">Skill<span>Forge</span></h2>
+</a>
+
+
+  <ul class="nav-list">
+    <li>
+      <a href="welcome.html" class="nav-btn active">Dashboard</a>
+    </li>
+    <li>
+      <a href="ai-roadmap.html" class="nav-btn">AI Roadmap</a>
+    </li>
+    <li>
+      <a href="skills.php" class="nav-btn">My Skills</a>
+    </li>
+    <li>
+      <a href="courses.php" class="nav-btn">Courses</a>
+    </li>
+    <li>
+      <a href="profile.php" class="nav-btn">Profile</a>
+    </li>
+  </ul>
+</aside>
+
+
+  <!-- Main Content -->
+  <main class="content">
+
+    <!-- Welcome Card -->
+    <section class="welcome-card">
+      <div>
+        <h1>Welcome to Skill Forge 🚀</h1>
+        <p>Build skills. Learn. Grow.</p>
+        <button onclick="location.href='ai-roadmap.html'">Start Learning</button>
+      </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section class="skills">
+      <h2>Popular Skills</h2>
+
+      <div class="skill-cards">
+        <div class="card">
+          <h3>🌐 Web Development</h3>
+          <p>HTML, CSS, JavaScript, React</p>
+        </div>
+
+        <div class="card">
+          <h3>🐍 Python</h3>
+          <p>Basics, Automation, AI</p>
+        </div>
+
+        <div class="card">
+          <h3>⚙️ C++</h3>
+          <p>DSA, OOP, Competitive</p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<script src="main.js"></script>
+</body>
+</html>

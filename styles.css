@@ -1,0 +1,697 @@
+@import url("https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@100..900&display=swap");
+
+:root {
+  --primary-color: #8263a3;
+  --text-dark: #232637;
+  --white: #ffffff;
+  --max-width: 1200px;
+}
+
+/* =====================
+   Reset
+===================== */
+* {
+  padding: 0;
+  margin: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Noto Sans JP", sans-serif;
+  background-color: #dbdce0;
+  overflow-x: hidden;
+}
+
+/* =====================
+   Buttons
+===================== */
+.btn {
+  position: absolute;
+  padding: 1rem 2.2rem;
+  outline: none;
+  border: none;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+a {
+  text-decoration: none;
+  transition: 0.3s;
+}
+
+/* =====================
+   Animated Background
+===================== */
+body::after {
+  position: fixed;
+  content: "";
+  height: 100%;
+  width: 0;
+  top: 0;
+  right: 0;
+  background-color: var(--text-dark);
+  z-index: -1;
+  animation: body-bg 1.2s ease-in-out forwards;
+}
+
+@keyframes body-bg {
+  from {
+    width: 0;
+  }
+  to {
+    width: 50vw;
+  }
+}
+
+body::before {
+  position: fixed;
+  content: "SF";
+  top: 0;
+  left: 0;
+  transform: translate(-35%, -40%);
+  font-size: 60rem;
+  font-weight: 200;
+
+  background: linear-gradient(135deg, #8f6aff, #4f46e5);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+
+  opacity: 0.35;
+  z-index: -1;
+}
+
+
+/* =====================
+   Container
+===================== */
+.container {
+  position: relative;
+  isolation: isolate;
+  min-height: 100vh;
+  max-width: var(--max-width);
+  margin-inline: auto;
+  overflow: hidden;
+}
+
+/* =====================
+   Navigation
+===================== */
+nav {
+  padding: 2rem 1rem 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.nav__links {
+  list-style: none;
+  display: flex;
+  gap: 2rem;
+}
+
+.nav__links a {
+  font-weight: 500;
+}
+
+.nav__links .logo {
+  font-size: 1.3rem;
+  font-weight: 800;
+}
+
+.nav__left a {
+  color: var(--text-dark);
+}
+
+.nav__right a {
+  color: var(--white);
+}
+
+.nav__links a:hover {
+  color: var(--primary-color);
+}
+
+/* =====================
+   Hero Letter
+===================== */
+.letter-s {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 38rem;
+  font-weight: 900;
+  color: #8f6aff;
+
+  text-shadow:
+    0 0 60px rgba(143,106,255,0.6),
+    0 0 120px rgba(79,70,229,0.5);
+
+  opacity: 0.95;
+}
+
+
+/* =====================
+   Logo (INCREASED SIZE)
+===================== */
+.container img {
+  position: absolute;
+  width: 100%;
+  max-width: 260px;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  filter: drop-shadow(0 0 45px rgba(0, 0, 0, 0.8));
+  animation: floatLogo 4s ease-in-out infinite;
+}
+
+@keyframes floatLogo {
+  0%,100% { transform: translate(-50%, -50%) translateY(0); }
+  50% { transform: translate(-50%, -50%) translateY(-12px); }
+}
+
+/* =====================
+   Title Text
+===================== */
+.container h4 {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  font-size: 5rem;
+  color: #ffffff;
+  letter-spacing: 26px;
+  font-weight: 700;
+  text-shadow: 0 0 20px rgba(0,0,0,0.4);
+}
+
+
+/* PERFECT CENTER BALANCE */
+
+.text__left {
+  transform: translate(calc(-50% - 260px), -50%);
+}
+
+.text__right {
+  transform: translate(calc(-50% + 260px), -50%);
+}
+
+
+/* =====================
+   CTA Buttons
+===================== */
+.container .explore {
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, calc(-50% + 230px));
+  color: var(--text-dark);
+  background-color: var(--white);
+  box-shadow: 0 0 40px rgba(0, 0, 0, 0.4);
+}
+
+.container .explore:hover {
+  background-color: var(--primary-color);
+  color: var(--white);
+}
+
+.container .print {
+  top: 50%;
+  right: 0;
+  transform: translate(0, -50%) rotate(90deg);
+  background: transparent;
+  color: var(--white);
+  border: 1px solid var(--white);
+}
+
+.container .catalog {
+  top: 25%;
+  left: 0;
+  transform: translate(0, -50%) rotate(-90deg);
+  background: transparent;
+  color: var(--text-dark);
+  border: 1px solid var(--text-dark);
+}
+
+/* =====================
+   Feature Labels
+===================== */
+.container h5 {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  font-size: 1.1rem;
+  font-weight: 500;
+}
+
+.container h5::after {
+  position: absolute;
+  content: "";
+  height: 1px;
+  width: 90px;
+  top: 50%;
+}
+
+.feature-1 {
+  color: var(--text-dark);
+  transform: translate(calc(-50% - 300px), calc(-50% - 200px));
+}
+
+.feature-2 {
+  color: var(--white);
+  transform: translate(calc(-50% + 300px), calc(-50% - 200px));
+}
+
+.feature-3 {
+  color: var(--text-dark);
+  transform: translate(calc(-50% - 300px), calc(-50% + 200px));
+}
+
+.feature-4 {
+  color: var(--white);
+  transform: translate(calc(-50% + 300px), calc(-50% + 200px));
+}
+
+.feature-1::after,
+.feature-3::after {
+  right: 0;
+  transform: translate(calc(100% + 35px), -50%);
+  background-color: var(--text-dark);
+}
+
+.feature-2::after,
+.feature-4::after {
+  left: 0;
+  transform: translate(calc(-100% - 35px), -50%);
+  background-color: var(--white);
+}
+
+/* =====================
+   Footer
+===================== */
+.footer {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100%;
+  bottom: 2rem;
+  padding-inline: 1rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.footer p {
+  font-size: 0.9rem;
+  color: var(--text-dark);
+}
+
+.footer__links {
+  list-style: none;
+  display: flex;
+  gap: 2rem;
+}
+
+.footer__links li {
+  opacity: 0;
+  animation: fade__in 0.3s ease forwards;
+}
+
+.footer__links li:nth-child(1) { animation-delay: 6s; }
+.footer__links li:nth-child(2) { animation-delay: 6.5s; }
+.footer__links li:nth-child(3) { animation-delay: 7s; }
+
+@keyframes fade__in {
+  to {
+    opacity: 1;
+  }
+}
+
+.footer__links a {
+  color: var(--white);
+}
+
+.footer__links a:hover {
+  color: var(--primary-color);
+}
+
+/* =====================
+   Responsive
+===================== */
+@media (max-width: 768px) {
+  .letter-s {
+    font-size: 26rem;
+  }
+
+  .container img {
+    max-width: 200px;
+  }
+
+  .container h4 {
+    font-size: 3.2rem;
+    letter-spacing: 14px;
+  }
+}
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Segoe UI", sans-serif;
+}
+
+body {
+  background: #eef1f7;
+}
+
+.dashboard {
+  display: flex;
+  height: 100vh;
+}
+
+/* Sidebar */
+.sidebar {
+  width: 240px;
+  background: #1e1b2e;
+  color: #fff;
+  padding: 20px;
+}
+
+.logo {
+  font-size: 24px;
+  margin-bottom: 30px;
+}
+
+.logo span {
+  color: #8f6aff;
+}
+
+.sidebar ul {
+  list-style: none;
+}
+
+.sidebar ul li {
+  padding: 12px;
+  margin-bottom: 10px;
+  cursor: pointer;
+  border-radius: 6px;
+}
+
+.sidebar ul li:hover,
+.sidebar ul li.active {
+  background: #8f6aff;
+}
+
+/* Main Content */
+.content {
+  flex: 1;
+  padding: 30px;
+}
+
+/* Welcome Card */
+.welcome-card {
+  background: linear-gradient(135deg, #8f6aff, #6a5acd);
+  color: white;
+  padding: 30px;
+  border-radius: 15px;
+  margin-bottom: 30px;
+}
+
+.welcome-card h1 {
+  margin-bottom: 10px;
+}
+
+.welcome-card button {
+  margin-top: 15px;
+  padding: 10px 20px;
+  border: none;
+  background: #fff;
+  color: #6a5acd;
+  border-radius: 20px;
+  cursor: pointer;
+}
+
+/* Skills */
+.skills h2 {
+  margin-bottom: 15px;
+}
+
+.skill-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 20px;
+}
+
+.card {
+  background: #fff;
+  padding: 20px;
+  border-radius: 12px;
+  box-shadow: 0 10px 20px rgba(0,0,0,0.08);
+  transition: transform 0.3s;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+}
+.nav-list {
+  list-style: none;
+  padding: 0;
+  margin-top: 30px;
+}
+
+.nav-list li {
+  margin-bottom: 15px;
+}
+
+.nav-btn {
+  display: block;
+  width: 100%;
+  padding: 12px 20px;
+  text-decoration: none;
+  color: #ffffff;
+  background: transparent;
+  border-radius: 8px;
+  font-weight: 500;
+  transition: background 0.3s;
+}
+
+
+
+.nav-btn.active {
+  background: #4f46e5;
+}
+/* =========================
+   GLASSMORPHISM AUTH BUTTON
+   ========================= */
+
+.auth-btn.glass {
+    padding: 14px 36px;
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: 0.4px;
+    color: #ffffff;
+
+    background: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+
+    border-radius: 30px;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+
+    cursor: pointer;
+    box-shadow: 
+        0 8px 20px rgba(0, 0, 0, 0.25),
+        inset 0 1px 1px rgba(255, 255, 255, 0.3);
+
+    transition: all 0.35s ease;
+}
+
+/* Hover */
+.auth-btn.glass:hover {
+    background: rgba(138, 108, 255, 0.35);
+    border-color: rgba(138, 108, 255, 0.6);
+    box-shadow:
+        0 12px 30px rgba(138, 108, 255, 0.45),
+        inset 0 1px 2px rgba(255, 255, 255, 0.35);
+    transform: translateY(-2px);
+}
+
+/* Click */
+.auth-btn.glass:active {
+    transform: scale(0.96);
+}
+/* =========================
+   FORCE GLASS BUTTON FIX
+   ========================= */
+
+.auth-btn-glass {
+    all: unset; /* clears ALL inherited button styles */
+
+    padding: 14px 38px;
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: 0.4px;
+    color: #ffffff;
+
+    background: rgba(255, 255, 255, 0.18);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+
+    border-radius: 30px;
+    border: 1px solid rgba(255, 255, 255, 0.35);
+
+    cursor: pointer;
+    box-shadow:
+        0 10px 25px rgba(0, 0, 0, 0.3),
+        inset 0 1px 2px rgba(255, 255, 255, 0.35);
+
+    transition: all 0.35s ease;
+}
+
+/* Hover */
+.auth-btn-glass:hover {
+    background: rgba(138, 108, 255, 0.35);
+    border-color: rgba(138, 108, 255, 0.7);
+    box-shadow:
+        0 14px 35px rgba(138, 108, 255, 0.5),
+        inset 0 1px 2px rgba(255, 255, 255, 0.45);
+    transform: translateY(-2px);
+}
+
+/* Click */
+.auth-btn-glass:active {
+    transform: scale(0.95);
+}
+.auth-btn-glass {
+    margin-top: 40px;
+}
+/* =========================
+   AUTH BUTTON CENTERING
+   ========================= */
+
+.auth-btn-wrapper {
+    position: absolute;
+    left: 50%;
+    top: 64%;
+    transform: translate(-50%, -50%);
+    z-index: 10;
+}
+
+
+/* ===========================
+   PREMIUM SIDEBAR BUTTONS
+=========================== */
+
+.sidebar ul li {
+  list-style: none;
+  padding: 14px 18px;
+  margin: 12px 10px;
+  border-radius: 12px;
+  cursor: pointer;
+  color: #c7c9ff;
+  font-size: 15px;
+  font-weight: 500;
+
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  transition: all 0.25s ease;
+}
+
+/* Hover */ 
+.sidebar ul li:hover {
+  background: linear-gradient(135deg, #6d5cff, #3b82f6);
+  color: #ffffff;
+  box-shadow: 0 0 18px rgba(109,92,255,0.6);
+  transform: translateX(6px);
+}
+
+/* Active button */
+.sidebar ul li.active {
+  background: linear-gradient(135deg, #7c6cff, #4f46e5);
+  color: #ffffff;
+  box-shadow:
+    0 0 20px rgba(124,108,255,0.8),
+    inset 0 0 0 1px rgba(255,255,255,0.15);
+}
+
+/* Optional left glow bar */
+.sidebar ul li.active::before {
+  content: "";
+  width: 4px;
+  height: 60%;
+  background: #a5b4fc;
+  border-radius: 5px;
+  margin-right: 8px;
+}
+/* ===========================
+   CLEAN FULL-WIDTH SIDEBAR BUTTON
+=========================== */
+
+.sidebar ul li {
+  list-style: none;
+  padding: 14px 20px;
+  margin: 12px;
+  border-radius: 12px;
+  cursor: pointer;
+
+  background: transparent;
+  color: #c7c9ff;
+
+  transition: all 0.25s ease;
+}
+
+/* Hover */
+.sidebar ul li:hover {
+  background: linear-gradient(135deg, #6d5cff, #3b82f6);
+  color: #ffffff;
+  box-shadow: 0 0 20px rgba(109,92,255,0.7);
+  transform: translateX(6px);
+}
+
+/* Active */
+.sidebar ul li.active {
+  background: linear-gradient(135deg, #7c6cff, #4f46e5);
+  color: #ffffff;
+  box-shadow: 0 0 25px rgba(124,108,255,0.9);
+}
+
+/* Remove inner button styling */
+.sidebar ul li button {
+  all: unset;
+  color: inherit;
+  width: 100%;
+  display: block;
+  cursor: pointer;
+}
+/* ===========================
+   LOGO CLICK + GLOW
+=========================== */
+
+.logo-link {
+  text-decoration: none;
+  display: inline-block;
+}
+
+.logo {
+  color: white;
+  font-size: 26px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.logo span {
+  color: #8f6aff;
+}
+
+/* Hover Glow */
+.logo-link:hover .logo {
+  text-shadow:
+    0 0 10px rgba(143,106,255,0.8),
+    0 0 25px rgba(143,106,255,0.8),
+    0 0 45px rgba(143,106,255,0.6);
+  transform: scale(1.05);
+}
+/* Remove vertical purple background bar */
+body::before {
+  display: none !important;
+}

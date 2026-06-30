@@ -1,0 +1,388 @@
+/* =========================
+   RESET
+========================= */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Segoe UI", sans-serif;
+}
+
+body {
+  background: linear-gradient(90deg,#eef1f7 50%,#1e1b2e 50%);
+}
+
+/* =========================
+   LAYOUT
+========================= */
+
+.app {
+  display: flex;
+  height: 100vh;
+}
+
+/* =========================
+   SIDEBAR
+========================= */
+
+.sidebar {
+  width: 260px;
+  background: #1e1b2e;
+  padding: 25px;
+  color: white;
+}
+
+/* Logo */
+.brand {
+  font-size: 26px;
+  font-weight: 700;
+  margin-bottom: 40px;
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+.brand span {
+  color: #8f6aff;
+}
+
+.brand:hover {
+  text-shadow:
+    0 0 10px rgba(143,106,255,0.9),
+    0 0 25px rgba(143,106,255,0.8),
+    0 0 45px rgba(143,106,255,0.6);
+  transform: scale(1.05);
+}
+
+.sidebar ul {
+  list-style: none;
+}
+
+.sidebar li {
+  padding: 14px 18px;
+  margin-bottom: 14px;
+  border-radius: 12px;
+  cursor: pointer;
+  color: #c7c9ff;
+  transition: 0.25s ease;
+}
+
+.sidebar li:hover {
+  background: linear-gradient(135deg,#6d5cff,#3b82f6);
+  color: white;
+  box-shadow: 0 0 18px rgba(109,92,255,0.6);
+  transform: translateX(6px);
+}
+
+.sidebar li.active {
+  background: linear-gradient(135deg,#7c6cff,#4f46e5);
+  color: white;
+  box-shadow: 0 0 22px rgba(124,108,255,0.9);
+}
+
+/* =========================
+   MAIN
+========================= */
+
+.main {
+  position: relative;
+  flex: 1;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 40px;
+  background: #eef1f7;
+  border-radius: 18px;
+}
+
+/* =========================
+   TITLE
+========================= */
+
+.page-title {
+  font-size: 28px;
+  margin-bottom: 25px;
+}
+
+/* =========================
+   PROFILE CARD
+========================= */
+
+.profile-card {
+  background: white;
+  display: flex;
+  align-items: center;
+  gap: 25px;
+  padding: 25px;
+  border-radius: 18px;
+  position: relative;
+  margin-bottom: 30px;
+  box-shadow: 0 12px 25px rgba(0,0,0,0.08);
+}
+
+.profile-card img {
+  width: 90px;
+  height: 90px;
+  border-radius: 50%;
+}
+
+.profile-card .info p {
+  color: #555;
+  margin-top: 6px;
+}
+
+.edit-btn {
+  position: absolute;
+  right: 25px;
+  top: 25px;
+  border: none;
+  background: linear-gradient(135deg,#8f6aff,#4f46e5);
+  color: white;
+  padding: 10px 14px;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.edit-btn:hover {
+  transform: scale(1.1);
+  box-shadow: 0 0 18px rgba(143,106,255,0.8);
+}
+
+/* =========================
+   GRID
+========================= */
+
+.grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 25px;
+}
+
+/* =========================
+   COURSES SECTION
+========================= */
+
+.courses {
+  background: white;
+  padding: 22px;
+  border-radius: 18px;
+  box-shadow: 0 12px 25px rgba(0,0,0,0.08);
+}
+
+.courses h3 {
+  margin-bottom: 15px;
+}
+
+.course {
+  padding: 15px;
+  border-radius: 12px;
+  margin-top: 14px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.course.completed {
+  background: #e9f5ff;
+}
+
+.course.active {
+  background: #f1edff;
+}
+
+.course span {
+  font-size: 12px;
+  padding: 5px 12px;
+  border-radius: 20px;
+  background: #8f6aff;
+  color: white;
+}
+
+/* =========================
+   STATS
+========================= */
+
+.stats {
+  background: white;
+  padding: 22px;
+  border-radius: 18px;
+  box-shadow: 0 12px 25px rgba(0,0,0,0.08);
+}
+
+.stats h3 {
+  margin-bottom: 15px;
+}
+
+.stat {
+  margin-top: 15px;
+  background: #f4f5ff;
+  padding: 18px;
+  border-radius: 12px;
+  text-align: center;
+}
+
+.stat h2 {
+  color: #6a5acd;
+  margin-top: 6px;
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+
+@media (max-width: 768px) {
+
+  .sidebar {
+    width: 200px;
+  }
+
+  .grid {
+    grid-template-columns: 1fr;
+  }
+
+}
+/* =========================
+   PROFILE CARD UPGRADE
+========================= */
+
+.profile-card{
+  display:flex;
+  align-items:center;
+  gap:25px;
+  padding:30px;
+  border-radius:18px;
+  background:#ffffff;
+  box-shadow:0 10px 25px rgba(0,0,0,0.08);
+}
+
+.profile-card img{
+  width:90px;
+  height:90px;
+  border-radius:50%;
+  border:4px solid #8f6aff;
+}
+
+.profile-card .info{
+  flex:1;
+}
+
+.profile-card h2{
+  font-size:24px;
+  margin-bottom:5px;
+}
+
+.profile-card p{
+  color:#666;
+  margin-bottom:10px;
+}
+
+/* =========================
+   EDIT FORM
+========================= */
+
+.edit-form{
+  display:flex;
+  gap:12px;
+  margin-top:12px;
+}
+
+.edit-form input{
+  padding:10px 14px;
+  border-radius:10px;
+  border:1px solid #ddd;
+  outline:none;
+  font-size:14px;
+  width:180px;
+  transition:0.3s;
+}
+
+.edit-form input:focus{
+  border-color:#8f6aff;
+  box-shadow:0 0 0 2px rgba(143,106,255,0.2);
+}
+
+.edit-form button{
+  padding:10px 18px;
+  border:none;
+  border-radius:20px;
+  background:linear-gradient(135deg,#8f6aff,#4f46e5);
+  color:white;
+  font-weight:600;
+  cursor:pointer;
+  transition:0.3s;
+}
+
+.edit-form button:hover{
+  transform:translateY(-2px);
+  box-shadow:0 6px 18px rgba(143,106,255,0.5);
+}
+
+/* =========================
+   PAGE TITLE
+========================= */
+
+.page-title{
+  font-size:28px;
+  margin-bottom:25px;
+}
+.edit-form input[type="file"]{
+  background:#f3f4ff;
+  padding:10px;
+  border-radius:10px;
+  cursor:pointer;
+}
+.crop-modal{
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,.7);
+  display:none;
+  justify-content:center;
+  align-items:center;
+  z-index:999;
+}
+
+.crop-box{
+  background:#fff;
+  padding:20px;
+  border-radius:12px;
+  width:350px;
+}
+
+.crop-box img{
+  width:100%;
+  max-height:300px;
+}
+
+.crop-box button{
+  width:100%;
+  margin-top:15px;
+  padding:10px;
+  border:none;
+  background:#6a5acd;
+  color:white;
+  border-radius:8px;
+  cursor:pointer;
+}
+/* Top Right Logout Button */
+.top-logout-btn{
+  position: absolute;
+  top: 30px;
+  right: 40px;
+
+  padding: 10px 22px;
+  border-radius: 22px;
+
+  background: linear-gradient(135deg,#8f6aff,#4f46e5);
+  color: white;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 14px;
+
+  box-shadow: 0 8px 18px rgba(143,106,255,0.45);
+  transition: 0.3s ease;
+}
+
+/* Hover */
+.top-logout-btn:hover{
+  transform: translateY(-2px);
+  box-shadow: 0 12px 26px rgba(143,106,255,0.7);
+}
